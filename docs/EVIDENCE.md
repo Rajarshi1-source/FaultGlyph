@@ -4,7 +4,7 @@ Raw output is in `benchmarks/results/`.
 
 ## v0.2.11, 27 December 2026
 
-Same setup, run locally. The public replay, the README and one wrong number in the CLI: [FIXES-v0.2.11.md](FIXES-v0.2.11.md). CI has not run on it yet. **Nothing has been published.**
+Same setup, run locally. The public replay, the README and one wrong number in the CLI: [FIXES-v0.2.11.md](FIXES-v0.2.11.md). CI passed on pull request 12, telemetry, Compose and kind included. **The replay is not published.** The project was then renamed to FaultGlyph, which changed the page around the recording and no recorded value.
 
 | Check | Result |
 | --- | --- |

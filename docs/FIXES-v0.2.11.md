@@ -28,7 +28,7 @@ None of these has been done. Each one is visible to everybody.
 
 1. Merge, and wait until `main` is green.
 2. Settings, Pages: choose "GitHub Actions" as the source. Settings, Environments, `github-pages`: add yourself as a required reviewer and allow `main` only.
-3. Actions, `pages`: run the workflow on `main` and approve it. The address will be `https://rajarshi1-source.github.io/RuntimeLens/`.
+3. Actions, `pages`: run the workflow on `main` and approve it. The address will be `https://rajarshi1-source.github.io/FaultGlyph/`.
 4. Open it on a phone. Then put the address in the README and in the "Website" field of the repository.
 5. Replace the repository description, which promises more than was tested. Suggested: *Request-scoped, reviewer-signed runtime snapshots for live CPython services. A tested lab, not a production release.*
 6. Tag `v0.2.11` on `main` and write a release that points at this file. Do not publish a package: the name is not cleared.
@@ -37,4 +37,19 @@ To take the page down: Settings, Pages, "Unpublish site".
 
 ## The name
 
-Looked up on 27 December 2026. `runtimelens` is free on PyPI. On GitHub about ten other repositories use the name, one of them a runtime diagnostics platform for .NET. Trademarks were not checked. So the name is not unique, and it stays a working title.
+**The project is called FaultGlyph since 27 December 2026.** `runtimelens` was free on PyPI, but about ten other GitHub repositories use the name, one of them a runtime diagnostics platform for .NET.
+
+| Looked up on 27 December 2026 | FaultGlyph |
+| --- | --- |
+| PyPI, npm | Free |
+| Other GitHub repositories with the name | None |
+| `.com` and `.dev` | No registration found |
+| Web search | No software with this name |
+| WIPO Global Brand Database, exact and similar spelling | No match. Its Indian records end on 27 March 2026 |
+| IP India, directly | **Not checked** |
+
+This is a search, not legal clearance. Ask a trademark attorney before publishing a package or selling anything.
+
+ProbeWarrant was considered and dropped: Tenuo already gives AI agents signed "warrants".
+
+**Renamed:** the repository, the README, the replay page, the check in `deploy/switch-replay.sh`, and the titles of the main documents. **Not renamed:** the package, the `RL_` settings, `rl.py`, the metrics, the Grafana dashboard, the skills, and documents that record the past. Old GitHub links redirect as long as nobody creates a new repository called `RuntimeLens` in the same account.

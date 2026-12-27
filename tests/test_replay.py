@@ -92,7 +92,7 @@ def test_the_page_can_reach_nothing():
         assert not {"src", "srcset", "action", "onclick"} & set(attrs), tag
         assert tag not in ("form", "iframe", "img", "object", "embed")
         if "href" in attrs:
-            assert tag == "a" and re.match(r"#|https://github\.com/Rajarshi1-source/RuntimeLens\b", attrs["href"])
+            assert tag == "a" and re.match(r"#|https://github\.com/Rajarshi1-source/FaultGlyph\b", attrs["href"])
     assert not re.search(r"fetch\(|XMLHttp|WebSocket|sendBeacon|import\(|url\(|innerHTML|\beval\b|localStorage", PAGE)
 
 
@@ -103,6 +103,16 @@ def test_the_page_says_what_it_is(recording):
     assert not re.search(r"zero overhead|production-ready|datadog|hyperprobe", text, re.I)
     assert re.fullmatch(r"20\d\d-\d\d-\d\d", recording["recorded"]) and re.fullmatch(r"\d+\.\d+\.\d+", recording["version"])
     assert 'id="version"' in PAGE and 'id="recorded"' in PAGE
+
+
+def test_the_page_and_the_readme_use_the_public_name():
+    """The project was called RuntimeLens until 27 December 2026. The Python package still is."""
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "<title>FaultGlyph" in PAGE and "<strong>FaultGlyph</strong>" in PAGE and "RuntimeLens" not in PAGE
+    assert readme.startswith("# FaultGlyph\n") and "github.com/Rajarshi1-source/RuntimeLens" not in readme
+    assert "&& cd FaultGlyph\n" in readme
+    looked_for = re.findall(r"grep -q (\w+)", (ROOT / "deploy/switch-replay.sh").read_text(encoding="utf-8"))
+    assert looked_for and all(word in PAGE for word in looked_for), "the host would roll back a healthy page"
 
 
 def test_the_pages_job_publishes_one_file_from_main_and_only_by_hand():

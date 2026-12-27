@@ -1,4 +1,6 @@
-# RuntimeLens: Detailed Implementation Plan
+# FaultGlyph: Detailed Implementation Plan
+
+**FaultGlyph is the new name of RuntimeLens,** since 27 December 2026. The package, settings and file names keep the old one.
 
 **The build order for Rev 2, starting from what was verified on 25 December 2026.** Owner: Rajarshi Basu.
 
@@ -661,7 +663,7 @@ D-06 raised the bar: a model that writes `1 == 1` now fails validation and falls
 | 9.4 recording | Open | **You.** With `--also order.total` the plan now prints 9 of 23, not 7 |
 | 9.5 README | Every command ran on a fresh clone | **Someone else** runs it from the README alone |
 | 9.6 evidence | Done | |
-| 9.7 name | Looked up on PyPI and GitHub: not unique. Trademarks not checked | **You**, before any package |
+| 9.7 name | Renamed to **FaultGlyph** on 27 December 2026. Looked up, not legally cleared, see [the search](docs/FIXES-v0.2.11.md#the-name) | **You**, before any package |
 | 9.8 interviews | Open, after your rebuild in Phase 3 | **You** |
 
 Writing the recorder found one defect: `rl.py propose --also` printed too low an exposure. Fixed.
@@ -740,6 +742,7 @@ Writing the recorder found one defect: `rl.py propose --also` printed too low an
 | 7 | Archive Rev 1 and the zips, or delete them | Recommended: archive. They show how the design changed |
 | 8 | How long to keep history | **Open, yours.** Suggested: 90 days for probes, permits and answers, one year for the audit chain. Nothing is deleted until the owner runs `trim_history` |
 | 9 | `x == None` and negative constants in hypotheses | **Settled on 27 December 2026: both are accepted,** `None` only next to `==` or `!=`. See [FIXES-v0.2.9.md](docs/FIXES-v0.2.9.md) |
+| 10 | Name of the project | **Settled on 27 December 2026: FaultGlyph.** `runtimelens` stays the package name until a package is published |
 
 None of these blocks Phases 0 to 2.
 
@@ -776,6 +779,7 @@ Rev 2 has **not** been edited. These lines are out of date or contradicted by a 
 | 18 | psycopg 3.3.10 current; 3.14.11, Grafana and kind not run | 3.3.11 available; all three ran | Phase 2 |
 | 19 | 66 tests | 107 passed and 2 skipped on 3.14 | Phase 1 |
 | 17.5, 20.3 | The public link shows the v0.1 replay, screenshots are from v0.1 | The replay in the repository is from v0.2.11, and the screenshots are real. The link changes when Pages is live | Phase 9 |
+| Title, 20.3 | RuntimeLens | FaultGlyph, formerly RuntimeLens | Phase 9 |
 | 21.4, question 33 | Three bugs | Add the ones you reproduce | Phase 9 |
 
 ---

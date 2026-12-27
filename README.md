@@ -1,10 +1,10 @@
-# RuntimeLens
+# FaultGlyph
 
-[![ci](https://github.com/Rajarshi1-source/RuntimeLens/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Rajarshi1-source/RuntimeLens/actions/workflows/ci.yml)
+[![ci](https://github.com/Rajarshi1-source/FaultGlyph/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Rajarshi1-source/FaultGlyph/actions/workflows/ci.yml)
 
 **See the values one failing request actually had, in a live Python service, without redeploying or pausing it.**
 
-A checkout fails for one customer. The log says `Invalid order price` and nothing else. RuntimeLens lets a coding agent propose which values to capture, makes a human sign that exact scope, captures the customer's next failure, and says which explanation the evidence supports, or that it cannot tell.
+A checkout fails for one customer. The log says `Invalid order price` and nothing else. FaultGlyph lets a coding agent propose which values to capture, makes a human sign that exact scope, captures the customer's next failure, and says which explanation the evidence supports, or that it cannot tell.
 
 [![The recorded replay: three customers, one log line, three causes](docs/replay.png)](replay/index.html)
 
@@ -39,7 +39,7 @@ flowchart LR
 You need Docker with Compose, `make` and Python 3.12 or newer with `venv` (on Ubuntu: `sudo apt install make python3-venv`). On Windows use WSL2 and keep the repository on the Linux filesystem.
 
 ```bash
-git clone https://github.com/Rajarshi1-source/RuntimeLens && cd RuntimeLens
+git clone https://github.com/Rajarshi1-source/FaultGlyph && cd FaultGlyph
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 python rl.py init      # keys, tokens and policy in .rl/, never committed
@@ -101,4 +101,4 @@ The [full list](docs/EVIDENCE.md#not-run) is kept with the results. People log i
 
 CPython with the GIL, Starlette or FastAPI over HTTP, one probe per function, plain functions that return or raise. Not covered: generators, background jobs, native code, free-threaded builds. A failure that never happens again leaves nothing to capture.
 
-Apache-2.0. The name is a working title and has not been cleared.
+Apache-2.0. The project was called RuntimeLens until 27 December 2026. The Python package `runtimelens`, the `RL_` settings, the metrics, the dashboard and the older documents keep that name. The new name was looked up, but it is not legally cleared, and no package is published under it.

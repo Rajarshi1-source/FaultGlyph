@@ -2,9 +2,27 @@
 
 Raw output is in `benchmarks/results/`.
 
+## v0.2.11, 27 December 2026
+
+Same setup, run locally. The public replay, the README and one wrong number in the CLI: [FIXES-v0.2.11.md](FIXES-v0.2.11.md). CI has not run on it yet. **Nothing has been published.**
+
+| Check | Result |
+| --- | --- |
+| Full suite, CPython 3.14.11 | 385 passed, 3 skipped (`tests-v0.2.11-3.14.11.txt`). The three need real telemetry servers and were not run for this version |
+| Same suite, 3.13.18 and 3.12.16 | 384 passed, 4 skipped: the same three, and attach |
+| README, word for word, on a fresh clone of `main` (v0.2.10) | From `git clone` to "smoke test passed" in 34 s, with base images already pulled (`readme-fresh-clone.txt`). By the author's tools: nobody else has tried it. The machine lacked `make` and `ensurepip`, so those two were supplied by hand |
+| Three investigations recorded through `rl.py` in the Compose lab | One log line, three causes: `stale_cache`, `bad_rule`, `currency_mismatch`. The guest got 200 while each probe was armed |
+| The page against the real planner and judge | Equal for each customer, and with each value withheld in turn |
+| Can the replay tests fail? | 17 breaks were planted, and each was caught (`replay-breaks.txt`) |
+| The page in a browser | Looked at in 1280 pixels, light and dark, and in 360 pixels, light only. No sideways scrolling, no console message. By eye, no automated test |
+| Diagnosis gate | Unchanged: 200 correct including 80 correct abstentions, exposure 7 of 23 |
+
+- `.github/workflows/pages.yml` is **Written**. It has never run, and GitHub Pages is not enabled.
+- kind and the benchmarks were not run locally for this version. The SDK has a new version number and no other change.
+
 ## v0.2.10, 27 December 2026
 
-Same setup, run locally. Capture no longer runs a metaclass: [FIXES-v0.2.10.md](FIXES-v0.2.10.md). CI has not run on it yet.
+Same setup, run locally. Capture no longer runs a metaclass: [FIXES-v0.2.10.md](FIXES-v0.2.10.md). CI passed on pull request 11, telemetry, Compose and kind included.
 
 | Check | Result |
 | --- | --- |
@@ -15,7 +33,7 @@ Same setup, run locally. Capture no longer runs a metaclass: [FIXES-v0.2.10.md](
 | Can the tests fail? | 12 breaks were planted, and each was caught (`lookup-breaks.txt`) |
 | Diagnosis gate | Unchanged: 200 correct including 80 correct abstentions, exposure 7 of 23 |
 
-- Compose, kind and the benchmarks were not run for this version. Only the SDK changed.
+- Compose, kind and the benchmarks were not run locally for this version. CI ran the first two. Only the SDK changed.
 
 ## v0.2.9, 27 December 2026
 
@@ -38,7 +56,7 @@ Same setup, run locally. Eight weaknesses in the core fixed, and hypotheses may 
 
 ## v0.2.8, 26 December 2026
 
-Same setup, run locally. Tools to choose a model: [FIXES-v0.2.8.md](FIXES-v0.2.8.md). **No live model was called and no held-out incident exists, so there is no result for any model.** CI has not run on it yet.
+Same setup, run locally. Tools to choose a model: [FIXES-v0.2.8.md](FIXES-v0.2.8.md). **No live model was called and no held-out incident exists, so there is no result for any model.** CI passed on pull request 9, telemetry, Compose and kind included.
 
 | Check | Result |
 | --- | --- |
@@ -240,4 +258,4 @@ One replica on one core, 500 distinct workers polling (`sync-capacity.json`): p9
 
 ## Not run
 
-Attach inside Kubernetes. The `release-replay` job and the EC2 switch. HTTP latency on any version after v0.2. kind on v0.2.4 and v0.2.5, outside CI. A Kubernetes cluster with more than one node, or a managed one. No language model was called.
+Attach inside Kubernetes. Restoring a backup. Production traffic. The `pages` workflow, so no public page shows this version. The demo by someone who only has the README. The `release-replay` job and the EC2 switch. HTTP latency on any version after v0.2. kind on v0.2.4 and v0.2.5, outside CI. A Kubernetes cluster with more than one node, or a managed one. No language model was called.

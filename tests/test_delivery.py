@@ -1,4 +1,5 @@
 """Checks on the scripts and files that set up, test and ship the lab."""
+import argparse
 import json
 import os
 import pathlib
@@ -32,6 +33,18 @@ def test_approve_waits_until_every_live_worker_has_answered(monkeypatch):
     assert done == {"state": "active", "workers": [{"state": "armed", "count": 2}], "live_workers": 2}
     monkeypatch.setattr(rl, "call", lambda *_: [] if _[2] == "/v1/targets" else {"state": "active", "workers": []})
     assert rl.armed("p", {"service": "checkout", "release": "v1"}, seconds=0.1)["live_workers"] == 0      # says so, does not hang
+
+
+def test_propose_counts_the_exposure_of_fields_added_by_hand(monkeypatch, capsys):
+    """The plan was added up before --also, so the operator read 7 while the scope to sign held 9."""
+    fields = {f: {"exposure": r["exposure"]} for f, r in rl.FIELDS.items()}
+    monkeypatch.setattr(rl, "live_target", lambda: ({"service": "checkout", "release": "v1"}, {"fields": fields, "fingerprint": "f"}))
+    monkeypatch.setattr(rl, "load", lambda _name: {"subject_salt": "s" * 32})
+    monkeypatch.setattr(rl, "call", lambda *_a, **sent: sent["json"])
+    rl.propose(argparse.Namespace(user="u", also=["order.total", "discount"], ttl=60, hits=1, purpose="p", shadow=False,
+                                  hypotheses=str(ROOT / "diagnosis/checkout_pack.json")))
+    shown = json.loads(capsys.readouterr().out.splitlines()[0].removeprefix("plan: "))
+    assert shown["exposure"] == sum(rl.FIELDS[f]["exposure"] for f in shown["fields"]) == 9      # discount was planned already
 
 
 @pytest.mark.skipif(os.name == "nt", reason="needs a POSIX shell")

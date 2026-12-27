@@ -45,6 +45,8 @@ On Windows, `git config core.autocrlf input` before cloning avoids broken shell 
 
 ## Releasing the replay
 
+Record again after any change to the planner, the judge or the hypothesis pack: `python replay/record.py` against a running lab, then `python -m pytest tests/test_replay.py`. The steps for GitHub Pages are in `docs/FIXES-v0.2.11.md`. The steps below are for the EC2 option.
+
 1. `main` is green, including `compose` and `kind`.
 2. Run the workflow manually and approve the `public-replay` environment.
 3. The job pushes to Docker Hub and sends the **digest** over SSH.

@@ -1,78 +1,622 @@
 <!doctype html>
-<html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RuntimeLens · Checkout investigation</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A recorded RuntimeLens investigation: three made-up customers fail with the same log line, for three different reasons.">
+<title>RuntimeLens replay</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:#14283b;font:16px/1.5 system-ui,sans-serif}header{background:#112639;color:white}nav,main{width:min(1120px,92%);margin:auto}nav,.flex,.tabs,button,h2{display:flex;align-items:center;gap:12px}nav{height:68px}nav strong{font-size:21px;letter-spacing:-.8px}.sep{height:22px;border-left:1px solid #5d7080;margin:0 7px}.sub{color:#c2d4df}nav span:last-child{margin-left:auto;font-size:14px;color:#90efd6}main{padding:36px 0}h1{font-size:clamp(30px,4vw,44px);line-height:1.11;letter-spacing:-1.7px;margin:8px 0 12px}p{margin:0 0 18px;color:#4a6172}h2{font-size:19px;letter-spacing:-.45px;margin:0 0 14px}.tag,code,td,.small{font:14px/1.5 ui-monospace,monospace}.tag{color:#087160;letter-spacing:1.3px;font-weight:700;font-size:13px;text-transform:uppercase}.tabs{border-bottom:1px solid #cbd6dc;margin:22px 0 20px;gap:22px}button{cursor:pointer;font:600 15px system-ui;border:none;background:none;color:#526779;padding:12px 0;justify-content:center}.tabs button{border-bottom:3px solid transparent}.tabs button[aria-pressed=true]{color:#006858;border-color:#008975}.wrap{display:grid;grid-template-columns: .92fr 1.3fr;gap:20px}section{background:white;border:1px solid #d5dfe4;border-radius:13px;padding:24px}section p{font-size:15px}.trace{background:#112639;color:#b9cddd;border-radius:8px;padding:16px;font:14px/1.8 monospace;margin-bottom:20px}.trace b{color:#ff987e}.trace span{color:#76e5c7}.go{padding:13px 16px;background:#006e5e;color:white;border-radius:7px;width:100%;margin-top:16px}.go:hover{background:#005548}.go:disabled{opacity:.5}label{display:inline-flex;align-items:center;background:#f1f5f6;padding:7px 10px;border:1px solid #e1e9ec;border-radius:6px;cursor:pointer}input{accent-color:#007461;width:16px;height:16px;margin:0 8px 0 0}.fields{display:flex;flex-wrap:wrap;gap:7px}table{width:100%;text-align:right;border-collapse:collapse}th,td{border-bottom:1px solid #e4eaed;padding:10px 4px}th{font-size:14px;color:#526779}th:first-child,td:first-child{text-align:left}td:nth-child(2){color:#a33b20;font-weight:700}td:last-child{color:#006857}.note{border-left:4px solid #008775;padding:14px 17px;margin-top:20px;background:#e9f7f3}.note p{margin:4px 0;color:#254f4c}.flex{justify-content:space-between}.small{color:#586e7a}footer{font-size:14px;margin-top:20px;color:#536a79}#reset{font-size:14px;color:#006858;padding:0}button:focus-visible{outline:3px solid #f09743}button:hover{text-decoration:underline}.flex h2{margin:0}.flex{margin-bottom:14px}
-@media(max-width:800px){.wrap{grid-template-columns:1fr}.sep,.sub{display:none}section{padding:17px}nav span:last-child{font-size:13px}.tabs{gap:16px}main{padding-top:23px}td,.small,code{font-size:13px}}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b1020,#eef1fb);--soft:light-dark(#4a5268,#a9b2cc);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#c9d2ee,#2c3657);--blue:light-dark(#1240e0,#8ea8ff);--strip:#1240e0;--bad:light-dark(#b3261e,#ff9a8f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}.band>*{max-width:1180px;margin-inline:auto}
+header{background:var(--strip);color:#fff;padding:14px max(5vw,16px)}
+header>div{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline}
+header strong{font-size:19px}header span{flex:1 1 240px}header a{color:#fff}
+h1{font-size:clamp(31px,4.6vw,52px);line-height:1.06;letter-spacing:-.025em;margin-block:0 14px}
+h2{font-size:clamp(23px,2.6vw,31px);line-height:1.15;letter-spacing:-.015em;margin-block:0 10px}
+h3{font-size:17px;margin:0 0 4px}p{margin-block:0 14px;max-width:68ch}.wide{max-width:1180px}
+a{color:var(--blue)}code,.mono,td:nth-child(2){font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:2px solid var(--line);background:var(--bg);border-radius:6px}
+button:hover{border-color:var(--blue)}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px;margin-top:26px}
+#board button{padding:12px 14px;text-align:left;font-size:18px;font-weight:650}#board button small{display:block;font-weight:400;font-size:14px;color:var(--bad)}
+#board button[aria-pressed=true]{background:var(--strip);border-color:var(--strip);color:#fff}#board button[aria-pressed=true] small{color:#fff}
+.wire{height:22px;border-left:3px solid var(--line);margin-left:22px}.wire.on{border-color:var(--blue)}
+#log{grid-column:1/-1;background:light-dark(#0b1020,#1c2543);color:#eef1fb;border-radius:6px;padding:16px 18px;font-size:clamp(14px,1.7vw,20px)}#log span{display:block;font:14px/1.5 "Segoe UI",system-ui,sans-serif;color:#b9c4e6}
+.cause{border-top:3px solid var(--line);padding:12px 0 0 2px}.cause.on{border-color:var(--blue)}.cause b{display:block;font-size:clamp(18px,2.2vw,26px);line-height:1.2}.cause.on b{color:var(--blue)}.cause code{font-size:15px;color:var(--soft)}
+.zone{background:var(--zone)}
+#look{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:20px}
+table{width:100%;border-collapse:collapse}th{font-weight:600;font-size:14px;color:var(--soft);text-align:left}
+th,td{padding:7px 10px 7px 0;border-bottom:1px solid var(--line)}td:nth-child(2){font-weight:650}td:last-child,th:last-child{text-align:right;padding-right:0;width:92px}
+td button{width:84px;font-size:14px;border-width:1px}tr.gone td:nth-child(2){color:var(--bad);font-weight:400}
+#status{font-size:clamp(25px,3vw,36px);line-height:1.12;font-weight:700;letter-spacing:-.015em;margin-bottom:6px}
+#causes{list-style:none;margin:16px 0 0;padding:0}#causes li{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px}#causes code{grid-column:1/-1;font-size:14px;color:var(--soft)}.fits{color:var(--blue);font-weight:700}.refuted{color:var(--soft)}.unknown{color:var(--bad);font-weight:700}
+#steps{list-style:none;padding:0;margin-block:22px 0}#steps li{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:4px 32px;border-top:1px solid var(--line);padding:18px 0}#steps p{margin:0;max-width:72ch}
+dl{display:grid;grid-template-columns:minmax(0,8rem) minmax(0,1fr);gap:4px 14px;margin:10px 0 0;font-size:15px}dt{color:var(--soft)}dd{margin:0}
+.bar{height:14px;background:var(--line);margin:10px 0 6px;max-width:560px}.bar i{display:block;height:100%;background:var(--blue)}
+@media(max-width:760px){#look,#steps li{grid-template-columns:minmax(0,1fr)}#board{gap:0 8px}#board button{font-size:15px;padding:10px 8px}#board button small{font-size:13px}.cause{grid-column:1/-1;margin-top:14px}.low{display:none}}
 </style>
-<header><nav><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#75ead0" stroke-width="2.6"><circle cx="13" cy="13" r="10.5"/><path d="m21 21 9 9M6 14h4l3-6 3 10 2-4h3"/></svg><strong>RuntimeLens</strong><span class="sep"></span><span class="sub">Incident lab</span><span>Synthetic replay</span></nav></header>
-<main><div class="tag">Checkout service &nbsp; / &nbsp; Python 3.12</div><h1>Why did checkout fail?</h1>
-<p>Two requests returned the same error. Compare each with a successful retry and test the cache hypothesis.</p>
-<div class="tabs"><button id="a" aria-pressed="true">Failure A</button><button id="b" aria-pressed="false">Failure B</button><button id="reset" style="margin-left:auto">Reset</button></div>
-<div class="wrap">
-<section><h2>Choose what to inspect</h2>
-<div class="trace"><span>POST</span> /checkout &nbsp; <b>HTTP 500</b><br>pricing() &nbsp;·&nbsp; return event<br>Outcome &nbsp; rejected</div>
-<p>Start with the price calculation. Include both revision fields to check whether the cached policy was current.</p>
-<div class="fields" id="fields"></div>
-<button class="go" id="run">Compare selected fields</button>
+</head>
+<body>
+<header><div><strong>RuntimeLens</strong><span>Recorded with v<b id="version"></b> on <b id="recorded"></b></span><a href="https://github.com/Rajarshi1-source/RuntimeLens">Source on GitHub</a></div></header>
+<main>
+<section class="band">
+<h1>Three customers, one log line, three causes</h1>
+<p class="wide">Checkout fails for each of them, and the log says the same thing every time. Only the values each request had can tell them apart. RuntimeLens captured those values from the running service. Pick a customer.</p>
+<div id="board"></div>
+<noscript><p>This replay needs JavaScript. It loads nothing from anywhere else.</p></noscript>
 </section>
-<section aria-live="polite"><div class="flex"><h2>Snapshot comparison</h2><span class="small" id="count"></span></div>
-<table><thead><tr><th>Local variable</th><th>Failed</th><th>Successful</th></tr></thead><tbody id="rows"></tbody></table>
-<div class="note"><strong id="finding"></strong><p id="why"></p></div></section>
+<section class="band zone">
+<h2 id="whose"></h2>
+<p>Hide a value to see what the judge answers without it. It says when it cannot tell.</p>
+<div id="look">
+<table><thead><tr><th scope="col">Local variable</th><th scope="col">Value</th><th scope="col">Judge sees it</th></tr></thead><tbody id="values"></tbody></table>
+<div aria-live="polite"><div id="status"></div><p id="why"></p><ul id="causes"></ul></div>
 </div>
-<footer>Recorded from a local CPython probe using fictional orders. Amounts are in INR. This replay runs entirely in your browser. No production access or model calls.</footer>
+</section>
+<section class="band">
+<h2>How the values left the process</h2>
+<ol id="steps"></ol>
+</section>
+<section class="band zone">
+<h2>What this page is, and is not</h2>
+<p>A real run of the lab, recorded with made-up customers and orders. The page is one static file. It has no server behind it, calls no model and loads nothing from elsewhere. The answers for hidden values come from the same judge, and were stored with the recording.</p>
+<p>"Supported" means the only listed explanation that is left. It does not prove the cause. A failure that never happens again leaves nothing to capture.</p>
+<p>RuntimeLens is a tested lab, not a production release. <a href="https://github.com/Rajarshi1-source/RuntimeLens/blob/main/docs/EVIDENCE.md">What was tested, and what was not</a> · <a href="https://github.com/Rajarshi1-source/RuntimeLens/blob/main/SECURITY.md">Threat model</a> · <a href="https://github.com/Rajarshi1-source/RuntimeLens#run-it">Run it yourself</a></p>
+</section>
 </main>
-<script>
-const samples={
-  "stale": {
+<script type="application/json" id="recording">
+{
+ "recorded": "2026-12-27",
+ "version": "0.2.11",
+ "exposure": {
+  "order.total": 2,
+  "order.currency": 1,
+  "discount": 2,
+  "final_price": 2,
+  "rule_cap": 1,
+  "cached_rev": 1,
+  "active_rev": 1,
+  "cached_currency": 1,
+  "user.tier": 3,
+  "user.email": 9
+ },
+ "claims": {
+  "stale_cache": "The cached discount was computed under an older policy revision",
+  "bad_rule": "The current policy grants a discount above its own cap",
+  "currency_mismatch": "The cached discount is in another currency"
+ },
+ "tests": {
+  "stale_cache": [
+   "cached_rev != active_rev"
+  ],
+  "bad_rule": [
+   "cached_rev == active_rev and cached_currency == order.currency and discount > rule_cap"
+  ],
+  "currency_mismatch": [
+   "cached_currency != order.currency"
+  ]
+ },
+ "customers": [
+  {
+   "user": "user-7842",
+   "first": {
     "status": 500,
-    "values": {
-      "active_rev": 2,
-      "cached_rev": 1,
-      "discount": 750,
-      "net": -250,
-      "total": 500
-    }
-  },
-  "bad_rule": {
+    "trace_id": "4d8e29b8042c70dab79f71af99019d93"
+   },
+   "log": {
+    "level": "ERROR",
+    "message": "Invalid order price",
+    "path": "/api/checkout",
     "status": 500,
-    "values": {
-      "active_rev": 2,
-      "cached_rev": 2,
-      "discount": 750,
-      "net": -250,
-      "total": 500
+    "subject_ref": "70f51d168ccdb15b994edb86",
+    "trace_id": "4d8e29b8042c70dab79f71af99019d93"
+   },
+   "plan": {
+    "status": "capture",
+    "fields": [
+     "active_rev",
+     "cached_currency",
+     "cached_rev",
+     "discount",
+     "order.currency",
+     "order.total",
+     "rule_cap"
+    ],
+    "exposure": 9,
+    "capture_everything_exposure": 23
+   },
+   "scope": {
+    "v": 1,
+    "event": "raise",
+    "ttl_s": 300,
+    "fields": [
+     "active_rev",
+     "cached_currency",
+     "cached_rev",
+     "discount",
+     "order.currency",
+     "order.total",
+     "rule_cap"
+    ],
+    "target": "demo.checkout:calculate_discount",
+    "tenant": "demo",
+    "hit_cap": 1,
+    "purpose": "Checkout 500 for one customer",
+    "release": "v2.4.1",
+    "service": "checkout",
+    "probe_id": "3ecf54d7-a8cf-4500-a56b-5189e3b3ef73",
+    "requester": "agent-ravi",
+    "fingerprint": "e5a74c747de77d447d04d4e86e1b572ee7b1da75ce9fa966fdf3dda7f52e7068",
+    "line_offset": null,
+    "subject_ref": "70f51d168ccdb15b994edb86"
+   },
+   "approve_s": 3.6,
+   "workers": [
+    {
+     "state": "armed",
+     "count": 2
     }
+   ],
+   "guest": 200,
+   "again": 500,
+   "event_id": "5035c4cc-0af0-4aa4-a7a1-7b193327a22f",
+   "trace_id": "b27e928260fe7175c93329cefa040952",
+   "snapshots": 1,
+   "payload": {
+    "discount": 750,
+    "rule_cap": 100,
+    "active_rev": 2,
+    "cached_rev": 1,
+    "order.total": 500,
+    "order.currency": "INR",
+    "cached_currency": "INR"
+   },
+   "verdict": {
+    "status": "supported",
+    "supported": "stale_cache",
+    "causes": {
+     "stale_cache": "fits",
+     "bad_rule": "refuted",
+     "currency_mismatch": "refuted"
+    }
+   },
+   "without": {
+    "discount": {
+     "status": "supported",
+     "supported": "stale_cache",
+     "causes": {
+      "stale_cache": "fits",
+      "bad_rule": "refuted",
+      "currency_mismatch": "refuted"
+     }
+    },
+    "rule_cap": {
+     "status": "supported",
+     "supported": "stale_cache",
+     "causes": {
+      "stale_cache": "fits",
+      "bad_rule": "refuted",
+      "currency_mismatch": "refuted"
+     }
+    },
+    "active_rev": {
+     "status": "insufficient",
+     "supported": null,
+     "causes": {
+      "stale_cache": "unknown",
+      "bad_rule": "unknown",
+      "currency_mismatch": "refuted"
+     }
+    },
+    "cached_rev": {
+     "status": "insufficient",
+     "supported": null,
+     "causes": {
+      "stale_cache": "unknown",
+      "bad_rule": "unknown",
+      "currency_mismatch": "refuted"
+     }
+    },
+    "order.total": {
+     "status": "supported",
+     "supported": "stale_cache",
+     "causes": {
+      "stale_cache": "fits",
+      "bad_rule": "refuted",
+      "currency_mismatch": "refuted"
+     }
+    },
+    "order.currency": {
+     "status": "insufficient",
+     "supported": null,
+     "causes": {
+      "stale_cache": "fits",
+      "bad_rule": "refuted",
+      "currency_mismatch": "unknown"
+     }
+    },
+    "cached_currency": {
+     "status": "insufficient",
+     "supported": null,
+     "causes": {
+      "stale_cache": "fits",
+      "bad_rule": "refuted",
+      "currency_mismatch": "unknown"
+     }
+    }
+   }
   },
-  "fresh": {
-    "status": 200,
-    "values": {
-      "active_rev": 2,
-      "cached_rev": 2,
-      "discount": 50,
-      "net": 450,
-      "total": 500
+  {
+   "user": "user-9001",
+   "first": {
+    "status": 500,
+    "trace_id": "9cb0fc2acc70f57074efff6c649eb514"
+   },
+   "log": {
+    "level": "ERROR",
+    "message": "Invalid order price",
+    "path": "/api/checkout",
+    "status": 500,
+    "subject_ref": "345c1f8e539d39d9ae8727b0",
+    "trace_id": "9cb0fc2acc70f57074efff6c649eb514"
+   },
+   "plan": {
+    "status": "capture",
+    "fields": [
+     "active_rev",
+     "cached_currency",
+     "cached_rev",
+     "discount",
+     "order.currency",
+     "order.total",
+     "rule_cap"
+    ],
+    "exposure": 9,
+    "capture_everything_exposure": 23
+   },
+   "scope": {
+    "v": 1,
+    "event": "raise",
+    "ttl_s": 300,
+    "fields": [
+     "active_rev",
+     "cached_currency",
+     "cached_rev",
+     "discount",
+     "order.currency",
+     "order.total",
+     "rule_cap"
+    ],
+    "target": "demo.checkout:calculate_discount",
+    "tenant": "demo",
+    "hit_cap": 1,
+    "purpose": "Checkout 500 for one customer",
+    "release": "v2.4.1",
+    "service": "checkout",
+    "probe_id": "47e6926e-65c7-4102-bf94-3910e8303e95",
+    "requester": "agent-ravi",
+    "fingerprint": "e5a74c747de77d447d04d4e86e1b572ee7b1da75ce9fa966fdf3dda7f52e7068",
+    "line_offset": null,
+    "subject_ref": "345c1f8e539d39d9ae8727b0"
+   },
+   "approve_s": 2.7,
+   "workers": [
+    {
+     "state": "armed",
+     "count": 2
     }
+   ],
+   "guest": 200,
+   "again": 500,
+   "event_id": "317627ec-ef8d-447c-9656-23e0eae537c6",
+   "trace_id": "3e6d431da249566fcb85200a0f212efc",
+   "snapshots": 1,
+   "payload": {
+    "discount": 750,
+    "rule_cap": 100,
+    "active_rev": 2,
+    "cached_rev": 2,
+    "order.total": 500,
+    "order.currency": "INR",
+    "cached_currency": "INR"
+   },
+   "verdict": {
+    "status": "supported",
+    "supported": "bad_rule",
+    "causes": {
+     "stale_cache": "refuted",
+     "bad_rule": "fits",
+     "currency_mismatch": "refuted"
+    }
+   },
+   "without": {
+    "discount": {
+     "status": "insufficient",
+     "supported": null,
+     "causes": {
+      "stale_cache": "refuted",
+      "bad_rule": "unknown",
+      "currency_mismatch": "refuted"
+     }
+    },
+    "rule_cap": {
+     "status": "insufficient",
+     "supported": null,
+     "causes": {
+      "stale_cache": "refuted",
+      "bad_rule": "unknown",
+      "currency_mismatch": "refuted"
+     }
+    },
+    "active_rev": {
+     "status": "insufficient",
+     "supported": null,
+     "causes": {
+      "stale_cache": "unknown",
+      "bad_rule": "unknown",
+      "currency_mismatch": "refuted"
+     }
+    },
+    "cached_rev": {
+     "status": "insufficient",
+     "supported": null,
+     "causes": {
+      "stale_cache": "unknown",
+      "bad_rule": "unknown",
+      "currency_mismatch": "refuted"
+     }
+    },
+    "order.total": {
+     "status": "supported",
+     "supported": "bad_rule",
+     "causes": {
+      "stale_cache": "refuted",
+      "bad_rule": "fits",
+      "currency_mismatch": "refuted"
+     }
+    },
+    "order.currency": {
+     "status": "insufficient",
+     "supported": null,
+     "causes": {
+      "stale_cache": "refuted",
+      "bad_rule": "unknown",
+      "currency_mismatch": "unknown"
+     }
+    },
+    "cached_currency": {
+     "status": "insufficient",
+     "supported": null,
+     "causes": {
+      "stale_cache": "refuted",
+      "bad_rule": "unknown",
+      "currency_mismatch": "unknown"
+     }
+    }
+   }
+  },
+  {
+   "user": "user-5555",
+   "first": {
+    "status": 500,
+    "trace_id": "2234e9ce1f465b3dcd6a2a9a60153451"
+   },
+   "log": {
+    "level": "ERROR",
+    "message": "Invalid order price",
+    "path": "/api/checkout",
+    "status": 500,
+    "subject_ref": "c979837a7962d70509355112",
+    "trace_id": "2234e9ce1f465b3dcd6a2a9a60153451"
+   },
+   "plan": {
+    "status": "capture",
+    "fields": [
+     "active_rev",
+     "cached_currency",
+     "cached_rev",
+     "discount",
+     "order.currency",
+     "order.total",
+     "rule_cap"
+    ],
+    "exposure": 9,
+    "capture_everything_exposure": 23
+   },
+   "scope": {
+    "v": 1,
+    "event": "raise",
+    "ttl_s": 300,
+    "fields": [
+     "active_rev",
+     "cached_currency",
+     "cached_rev",
+     "discount",
+     "order.currency",
+     "order.total",
+     "rule_cap"
+    ],
+    "target": "demo.checkout:calculate_discount",
+    "tenant": "demo",
+    "hit_cap": 1,
+    "purpose": "Checkout 500 for one customer",
+    "release": "v2.4.1",
+    "service": "checkout",
+    "probe_id": "305840df-ab77-440c-a332-9d47b9e541b5",
+    "requester": "agent-ravi",
+    "fingerprint": "e5a74c747de77d447d04d4e86e1b572ee7b1da75ce9fa966fdf3dda7f52e7068",
+    "line_offset": null,
+    "subject_ref": "c979837a7962d70509355112"
+   },
+   "approve_s": 3.8,
+   "workers": [
+    {
+     "state": "armed",
+     "count": 2
+    }
+   ],
+   "guest": 200,
+   "again": 500,
+   "event_id": "ae0586cc-54ce-4fa6-919d-5557445e13dc",
+   "trace_id": "0b3655e2c4142d2de9564a889a055f4e",
+   "snapshots": 1,
+   "payload": {
+    "discount": 7650,
+    "rule_cap": 100,
+    "active_rev": 2,
+    "cached_rev": 2,
+    "order.total": 500,
+    "order.currency": "INR",
+    "cached_currency": "USD"
+   },
+   "verdict": {
+    "status": "supported",
+    "supported": "currency_mismatch",
+    "causes": {
+     "stale_cache": "refuted",
+     "bad_rule": "refuted",
+     "currency_mismatch": "fits"
+    }
+   },
+   "without": {
+    "discount": {
+     "status": "supported",
+     "supported": "currency_mismatch",
+     "causes": {
+      "stale_cache": "refuted",
+      "bad_rule": "refuted",
+      "currency_mismatch": "fits"
+     }
+    },
+    "rule_cap": {
+     "status": "supported",
+     "supported": "currency_mismatch",
+     "causes": {
+      "stale_cache": "refuted",
+      "bad_rule": "refuted",
+      "currency_mismatch": "fits"
+     }
+    },
+    "active_rev": {
+     "status": "insufficient",
+     "supported": null,
+     "causes": {
+      "stale_cache": "unknown",
+      "bad_rule": "refuted",
+      "currency_mismatch": "fits"
+     }
+    },
+    "cached_rev": {
+     "status": "insufficient",
+     "supported": null,
+     "causes": {
+      "stale_cache": "unknown",
+      "bad_rule": "refuted",
+      "currency_mismatch": "fits"
+     }
+    },
+    "order.total": {
+     "status": "supported",
+     "supported": "currency_mismatch",
+     "causes": {
+      "stale_cache": "refuted",
+      "bad_rule": "refuted",
+      "currency_mismatch": "fits"
+     }
+    },
+    "order.currency": {
+     "status": "insufficient",
+     "supported": null,
+     "causes": {
+      "stale_cache": "refuted",
+      "bad_rule": "unknown",
+      "currency_mismatch": "unknown"
+     }
+    },
+    "cached_currency": {
+     "status": "insufficient",
+     "supported": null,
+     "causes": {
+      "stale_cache": "refuted",
+      "bad_rule": "unknown",
+      "currency_mismatch": "unknown"
+     }
+    }
+   }
   }
+ ],
+ "audit": {
+  "intact": true,
+  "entries": 44
+ }
 }
-;
-const by=id=>document.getElementById(id),keys=['total','discount','net','cached_rev','active_rev'];
-let current='stale';
-function setup(){
- by('fields').innerHTML=keys.map((k,i)=>'<label><input type="checkbox" '+(i<3?'checked':'')+' value="'+k+'"><code>'+k+'</code></label>').join('');
- by('fields').onchange=()=>{by('run').disabled=!sel().length;by('count').textContent='Selection changed';by('rows').innerHTML='';by('finding').textContent='Ready to compare';by('why').textContent='Choose at least one field, then compare the two samples.'};
- by('run').disabled=false;choose('stale')
+</script>
+<script>
+{
+const by = id => document.getElementById(id), data = JSON.parse(by('recording').textContent);
+// Recorded values are text, never markup: every one goes through here.
+const el = (tag, set, ...inside) => { const e = Object.assign(document.createElement(tag), set); e.append(...inside); return e };
+const names = {stale_cache: 'Stale cache', bad_rule: 'Bad rule', currency_mismatch: 'Wrong currency'};
+const clue = {
+  stale_cache: v => `cached_rev ${v.cached_rev}, active_rev ${v.active_rev}`,
+  bad_rule: v => `discount ${v.discount}, rule_cap ${v.rule_cap}`,
+  currency_mismatch: v => `discount in ${v.cached_currency}, order in ${v['order.currency']}`};
+let current = data.customers[0], hidden = null;
+
+function board() {
+  const wires = low => data.customers.map(c => el('div', {className: 'wire' + (low ? ' low' : '') + (c === current ? ' on' : '')}));
+  const log = current.log;
+  by('board').replaceChildren(
+    ...data.customers.map(c => {
+      const b = el('button', {id: c.user, type: 'button'}, c.user, el('small', {}, `HTTP ${c.first.status}`));
+      b.setAttribute('aria-pressed', c === current);
+      b.addEventListener('click', () => { current = c; hidden = null; draw(); by(c.user).focus() });
+      return b }),
+    ...wires(false),
+    el('div', {id: 'log', className: 'mono'}, el('span', {}, 'The log, for all three'), `${log.level} "${log.message}" ${log.path} ${log.status}`),
+    ...wires(true),
+    ...data.customers.map(c => el('div', {className: 'cause' + (c === current ? ' on' : '')},
+      el('b', {}, names[c.verdict.supported]), el('code', {}, clue[c.verdict.supported](c.payload)))));
 }
-const sel=()=>Array.from(document.querySelectorAll('input:checked'),x=>x.value);
-function choose(s){
- current=s;by('a').setAttribute('aria-pressed',s==='stale');by('b').setAttribute('aria-pressed',s==='bad_rule');render()
+
+function look() {
+  const verdict = hidden ? current.without[hidden] : current.verdict;
+  by('whose').textContent = `What ${current.user}'s failing request had`;
+  by('values').replaceChildren(...Object.entries(current.payload).map(([field, value]) => {
+    const gone = field === hidden, b = el('button', {id: 'hide-' + field, type: 'button'}, gone ? 'Show' : 'Hide');
+    b.setAttribute('aria-label', `${gone ? 'Show' : 'Hide'} ${field}`);
+    b.addEventListener('click', () => { hidden = gone ? null : field; look(); by('hide-' + field).focus() });
+    return el('tr', {className: gone ? 'gone' : ''}, el('td', {}, el('code', {}, field)), el('td', {}, gone ? 'hidden' : String(value)), el('td', {}, b)) }));
+  by('status').textContent = verdict.supported ? `Supported: ${names[verdict.supported].toLowerCase()}` : 'Insufficient: it cannot tell';
+  by('why').textContent = verdict.supported ? data.claims[verdict.supported] + '. The other explanations are refuted.'
+    : `Without ${hidden}, not every explanation can be checked. A missing value counts as unknown, not as false.`;
+  by('causes').replaceChildren(...Object.entries(verdict.causes).map(([id, state]) =>
+    el('li', {}, el('span', {}, names[id]), el('span', {className: state}, state), el('code', {}, data.tests[id].join(' | ')))));
 }
-function render(){
- const f=sel(),v=samples[current].values,w=samples.fresh.values;
- by('rows').innerHTML=f.map(k=>'<tr><td>'+k+'</td><td>'+v[k]+'</td><td>'+w[k]+'</td></tr>').join('');
- by('count').textContent=f.length+' of 5 fields';
- const rev=f.includes('active_rev')&&f.includes('cached_rev'),math=keys.slice(0,3).every(x=>f.includes(x));
- by('finding').textContent=rev?(v.cached_rev===v.active_rev?'The revisions match':'The cached policy is older'):(math?'The discount exceeds the total':'Evidence is incomplete');
- by('why').textContent=(math?'500 − 750 = −250. ':'')+(rev?(v.cached_rev===v.active_rev?'A revision mismatch cannot explain failure B. Inspect the discount rule for revision 2.':'Revision 1 was served while 2 was active. Check the cache write and invalidation history before blaming a missed update.'):(f.length?'The cache hypothesis is still open. Select both revision fields and compare again.':'Select at least one field.'));
+
+function steps() {
+  const s = current.scope, p = current.plan, unasked = Object.keys(data.exposure).filter(f => !s.fields.includes(f));
+  const bar = el('i'); bar.style.width = 100 * p.exposure / p.capture_everything_exposure + '%';
+  const rows = Object.entries({Function: s.target, Release: s.release, Customer: s.subject_ref + ' (a keyed hash)', Fields: s.fields.join(', '),
+    Limits: `${s.hit_cap} snapshot, ${s.ttl_s} seconds`, 'Asked by': s.requester}).flatMap(([k, v]) => [el('dt', {}, k), el('dd', {className: 'mono'}, v)]);
+  const armed = current.workers.reduce((n, w) => n + (w.state === 'armed' ? w.count : 0), 0);
+  const step = (title, text, ...more) => el('li', {}, el('h3', {}, title), el('div', {}, el('p', {}, text), ...more));
+  by('steps').replaceChildren(
+    step('Ask for little', `The planner looks for the least revealing fields that can separate the three explanations. With order.total added by hand, that is ${p.exposure} of ${p.capture_everything_exposure} exposure points.`,
+      el('div', {className: 'bar'}, bar), el('p', {}, `Not asked for: ${unasked.join(', ')}.`)),
+    step('A person signs this exact scope', 'The key stays on the reviewer\'s machine. Each worker checks the signature itself, so the server cannot widen the scope.', el('dl', {}, ...rows)),
+    step('The workers arm', `${armed} workers answered "armed", and the command returned after ${current.approve_s} seconds. Nothing was restarted or deployed.`),
+    step('The customer fails again', `Meanwhile a guest checked out in the same function and got ${current.guest}. ${current.user} got ${current.again}, as before: a probe changes no response. ${current.snapshots} snapshot left the process.`),
+    step('Code judges, and cites', '', el('p', {}, 'The verdict rests on snapshot ', el('code', {}, current.event_id), '. No model decides it.')));
 }
-by('a').onclick=()=>choose('stale');by('b').onclick=()=>choose('bad_rule');by('run').onclick=render;by('reset').onclick=setup;setup();
-</script></html>
+
+function draw() { board(); look(); steps() }
+by('version').textContent = data.version; by('recorded').textContent = data.recorded;
+draw();
+}
+</script>
+</body>
+</html>

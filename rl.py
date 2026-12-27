@@ -113,6 +113,7 @@ def propose(args):
     if chosen["status"] != "capture":
         sys.exit(json.dumps(chosen))
     chosen["fields"] = sorted({*chosen["fields"], *args.also})
+    chosen["exposure"] = sum(allowed.get(f, 0) for f in chosen["fields"])       # an unknown field is refused by the server
     print("plan:", json.dumps(chosen))
     ref = subject_ref(load("policy.json")["subject_salt"], args.user)
     show(call("investigator", "POST", "/v1/proposals", json={

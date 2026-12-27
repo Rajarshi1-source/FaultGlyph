@@ -1,8 +1,14 @@
 # RuntimeLens
 
+[![ci](https://github.com/Rajarshi1-source/RuntimeLens/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Rajarshi1-source/RuntimeLens/actions/workflows/ci.yml)
+
 **See the values one failing request actually had, in a live Python service, without redeploying or pausing it.**
 
 A checkout fails for one customer. The log says `Invalid order price` and nothing else. RuntimeLens lets a coding agent propose which values to capture, makes a human sign that exact scope, captures the customer's next failure, and says which explanation the evidence supports, or that it cannot tell.
+
+[![The recorded replay: three customers, one log line, three causes](docs/replay.png)](replay/index.html)
+
+*Three made-up customers in a real run of the lab, version 0.2.11, 27 December 2026.* To try it, clone the repository and open `replay/index.html` in a browser. It is one file and needs no server.
 
 - **Bystanders run uninstrumented code.** The hook is on only while a matching request is in flight. [Measured cost](docs/EVIDENCE.md#overhead): 5 to 8% CPU while a probe is armed, on a very small request. The idle cost was below the 3 to 4% that the setup can detect.
 - **The control plane is not trusted.** Workers arm a probe only if a reviewer's Ed25519 signature covers exactly that scope.
@@ -10,7 +16,7 @@ A checkout fails for one customer. The log says `Invalid order price` and nothin
 - **It can attach to a process that never installed it.** Python 3.14 and PEP 768, no restart.
 - **It is allowed to say "insufficient".** Verdicts come from deterministic code and cite event ids.
 
-Status: a tested lab, not a production release. [What was tested](docs/EVIDENCE.md) · [Threat model](SECURITY.md) · [Runbooks](docs/RUNBOOKS.md) · [Implementation plan](RuntimeLens_Implementation_Plan_REV2.md) · [Build order](RuntimeLens_Detailed_Implementation_Plan.md) · [Choosing a model](evals/README.md) · [Rebuild it yourself](rebuild/README.md)
+Status: a tested lab, not a production release. [What was tested](docs/EVIDENCE.md) · [Threat model](SECURITY.md) · [Scaling decision](docs/ADR-001-adaptive-polling.md) · [Runbooks](docs/RUNBOOKS.md) · [Implementation plan](RuntimeLens_Implementation_Plan_REV2.md) · [Build order](RuntimeLens_Detailed_Implementation_Plan.md) · [Choosing a model](evals/README.md) · [Rebuild it yourself](rebuild/README.md)
 
 ```mermaid
 flowchart LR
@@ -30,14 +36,15 @@ flowchart LR
 
 ## Run it
 
-You need Docker with Compose and Python 3.12 or newer. On Windows use WSL2 and keep the repository on the Linux filesystem.
+You need Docker with Compose, `make` and Python 3.12 or newer with `venv` (on Ubuntu: `sudo apt install make python3-venv`). On Windows use WSL2 and keep the repository on the Linux filesystem.
 
 ```bash
+git clone https://github.com/Rajarshi1-source/RuntimeLens && cd RuntimeLens
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 python rl.py init      # keys, tokens and policy in .rl/, never committed
 make up                # PostgreSQL, control plane, two checkout workers
-make demo              # the whole investigation as a check
+make demo              # the whole investigation as a check, ends with "smoke test passed"
 ```
 
 By hand:
@@ -80,6 +87,15 @@ RL_TEST_OWNER_DSN=postgresql://postgres@... RL_TEST_APP_DSN=postgresql://rl_app@
 ```
 
 Without the two DSNs the unit tests run and the rest skip. For a database from an older release, run the files in `control_plane/migrations` instead. `make telemetry` runs the tests that need real Prometheus, Loki, Tempo and the Collector. It uses the same two DSNs and starts the servers in Docker.
+
+## Not tested
+
+- Production traffic, a managed Kubernetes cluster, or one with more than one node.
+- The latency cost at p99. Three runs disagreed about its sign, so it is not established.
+- Any real language model. The comparison tools ran with a stand-in only.
+- Attaching inside Kubernetes, and restoring a backup.
+
+The [full list](docs/EVIDENCE.md#not-run) is kept with the results. People log in with static lab tokens, not OIDC, and there is no mutual TLS.
 
 ## Limits
 

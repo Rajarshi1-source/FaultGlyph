@@ -5,7 +5,7 @@ description: Package, deploy and release RuntimeLens with Docker, Compose, kind,
 
 # RuntimeLens platform and delivery
 
-**Be clear about status.** Docker, Compose, kind and CI have run since 25 December 2026; `docs/EVIDENCE.md` has the details. The `release-replay` job and the EC2 switch are still *written, never run*. Source of truth: the files themselves, plan sections 17, 18 and 20.
+**Be clear about status.** Docker, Compose, kind and CI have run since 25 December 2026; `docs/EVIDENCE.md` has the details. The `pages` workflow, the `release-replay` job and the EC2 switch are still *written, never run*. Source of truth: the files themselves, plan sections 17, 18 and 20.
 
 Read `references/release-and-versions.md` for the version matrix, upgrade rules, release steps, first-run troubleshooting and the restore procedure.
 
@@ -20,6 +20,8 @@ Read `references/release-and-versions.md` for the version matrix, upgrade rules,
 | `requirements.txt`, `requirements-dev.txt` | The image, and everything else. A new import in `runtimelens`, `control_plane` or `demo` belongs in the first |
 | `tests/telemetry.sh` | The tests that need real Prometheus, Loki and Tempo. A skip fails the run |
 | `tests/smoke.sh` | The demo as a check. Compose and kind both run it |
+| `replay/index.html`, `replay/record.py` | The public page, and the script that records it from a running lab. Never edit a recorded value by hand |
+| `.github/workflows/pages.yml` | Publishes that one file to GitHub Pages. By hand, from `main` only |
 | `.github/workflows/ci.yml` | `test` → `compose` and `kind`, `telemetry` beside them → manual `release-replay` |
 
 One smoke script everywhere is deliberate. If you find yourself writing a Kubernetes-only check, ask what the smoke test is missing.
@@ -75,7 +77,7 @@ The checked-in database StatefulSet is for the lab. Use managed PostgreSQL for r
 
 ## The public link
 
-**Never expose the control plane, a probe endpoint or Grafana to the internet.** The public page is a static replay of synthetic data. The current link shows the v0.1 replay. Order of value for a résumé: green CI badge, two-minute recording of `make demo`, real Grafana screenshot, hosted replay.
+**Never expose the control plane, a probe endpoint or Grafana to the internet.** The public page is a static replay of synthetic data. The replay in the repository was recorded with v0.2.11 and is not published yet. The old public link still shows v0.1. Order of value for a résumé: green CI badge, two-minute recording of `make demo`, real Grafana screenshot, hosted replay.
 
 GitHub Pages is free and enough. The EC2 job shows digest-pinned delivery with rollback, but costs money and an SSH key to look after.
 

@@ -1,0 +1,18 @@
+caught: a value edited by hand -> test_the_real_planner_and_judge_give_the_answers_on_the_page
+caught: a verdict edited by hand -> test_three_customers_one_log_line_three_causes, test_the_real_planner_and_judge_give_the_answers_on_the_page
+caught: the log lines differ -> test_three_customers_one_log_line_three_causes
+caught: the plan counts fewer points -> test_the_real_planner_and_judge_give_the_answers_on_the_page
+caught: a field outside the signed scope -> test_the_real_planner_and_judge_give_the_answers_on_the_page, test_capture_stayed_inside_the_signed_scope
+caught: a customer's response changed -> test_capture_stayed_inside_the_signed_scope
+caught: a script from elsewhere -> test_the_page_can_reach_nothing
+caught: the browser guard removed -> test_the_page_can_reach_nothing
+caught: an e-mail address -> test_the_recording_holds_nothing_private
+caught: a token -> test_the_recording_holds_nothing_private
+caught: a value drawn as markup -> test_the_page_can_reach_nothing
+caught: the claim is stronger than the evidence -> test_the_page_says_what_it_is
+caught: the hypothesis pack changed after recording -> test_the_real_planner_and_judge_give_the_answers_on_the_page
+caught: publish on every push -> test_the_pages_job_publishes_one_file_from_main_and_only_by_hand
+caught: publish from any branch -> test_the_pages_job_publishes_one_file_from_main_and_only_by_hand
+caught: publish the whole folder -> test_the_pages_job_publishes_one_file_from_main_and_only_by_hand
+caught: an action by tag -> test_every_action_is_pinned_by_commit
+17 of 17 caught

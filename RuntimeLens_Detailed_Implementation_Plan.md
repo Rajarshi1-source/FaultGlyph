@@ -92,7 +92,7 @@ Run in containers built from the pinned images, `python:3.14.11-slim` and `postg
 | Workload identity | 14 | Tested | Phase 6, done |
 | OIDC, mutual TLS | 14 | Designed | Not scheduled |
 | Arm and evidence latency SLIs | 4 | Tested | Phase 7, done: measured, not "met" |
-| Public replay of v0.2 | 17.5 | Page Tested, publishing Written | Phase 9: your approval |
+| Public replay of v0.2 | 17.5 | Page Tested, publishing Ran once | None. [Live](https://rajarshi1-source.github.io/FaultGlyph/) since 27 December 2026 |
 
 ---
 
@@ -653,13 +653,13 @@ D-06 raised the bar: a model that writes `1 == 1` now fails validation and falls
 
 ## Phase 9: release, replay and interview readiness
 
-**Status: prepared on 27 December 2026 as v0.2.11. Nothing is published.** Details and the publishing steps: [FIXES-v0.2.11.md](docs/FIXES-v0.2.11.md).
+**Status: built on 27 December 2026 as v0.2.11. The [replay is live](https://rajarshi1-source.github.io/FaultGlyph/); the release is not tagged yet.** Details and the publishing steps: [FIXES-v0.2.11.md](docs/FIXES-v0.2.11.md).
 
 | Task | Status | Who is next |
 | --- | --- | --- |
 | 9.1 public | Done on 25 December 2026 | |
 | 9.2 replay | Tested. Recorded from a real run, and checked against the real planner and judge | |
-| 9.3 hosting | Written. The workflow has never run | **You:** enable Pages, then run it |
+| 9.3 hosting | Done on 27 December 2026. The workflow ran once | |
 | 9.4 recording | Open | **You.** With `--also order.total` the plan now prints 9 of 23, not 7 |
 | 9.5 README | Every command ran on a fresh clone | **Someone else** runs it from the README alone |
 | 9.6 evidence | Done | |
@@ -778,7 +778,7 @@ Rev 2 has **not** been edited. These lines are out of date or contradicted by a 
 | 17.2 | No Prometheus in Kubernetes | `deploy/k8s-observe`, and the release is the image id | Phase 2 |
 | 18 | psycopg 3.3.10 current; 3.14.11, Grafana and kind not run | 3.3.11 available; all three ran | Phase 2 |
 | 19 | 66 tests | 107 passed and 2 skipped on 3.14 | Phase 1 |
-| 17.5, 20.3 | The public link shows the v0.1 replay, screenshots are from v0.1 | The replay in the repository is from v0.2.11, and the screenshots are real. The link changes when Pages is live | Phase 9 |
+| 17.5, 20.3 | The public link shows the v0.1 replay, screenshots are from v0.1 | The replay in the repository is from v0.2.11, and the screenshots are real. The link is https://rajarshi1-source.github.io/FaultGlyph/ | Phase 9 |
 | Title, 20.3 | RuntimeLens | FaultGlyph, formerly RuntimeLens | Phase 9 |
 | 21.4, question 33 | Three bugs | Add the ones you reproduce | Phase 9 |
 

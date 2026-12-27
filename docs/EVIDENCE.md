@@ -4,7 +4,7 @@ Raw output is in `benchmarks/results/`.
 
 ## v0.2.11, 27 December 2026
 
-Same setup, run locally. The public replay, the README and one wrong number in the CLI: [FIXES-v0.2.11.md](FIXES-v0.2.11.md). CI passed on pull request 12, telemetry, Compose and kind included. **The replay is not published.** The project was then renamed to FaultGlyph, which changed the page around the recording and no recorded value.
+Same setup, run locally. The public replay, the README and one wrong number in the CLI: [FIXES-v0.2.11.md](FIXES-v0.2.11.md). CI passed on pull request 12, telemetry, Compose and kind included. The project was then renamed to FaultGlyph, which changed the page around the recording and no recorded value. **The replay is public since 27 December 2026:** [live page](https://rajarshi1-source.github.io/FaultGlyph/).
 
 | Check | Result |
 | --- | --- |
@@ -15,9 +15,10 @@ Same setup, run locally. The public replay, the README and one wrong number in t
 | The page against the real planner and judge | Equal for each customer, and with each value withheld in turn |
 | Can the replay tests fail? | 17 breaks were planted, and each was caught (`replay-breaks.txt`) |
 | The page in a browser | Looked at in 1280 pixels, light and dark, and in 360 pixels, light only. No sideways scrolling, no console message. By eye, no automated test |
+| [The `pages` workflow](https://github.com/Rajarshi1-source/FaultGlyph/actions/runs/52112457480) | Ran once, by hand, from `main` at `6c12d9e` |
+| The live page | Byte for byte the file on `main`. The recorder, the Dockerfile and `.rl/tokens.json` answer 404. All three customers and all 21 hidden values behave as recorded, at 390 pixels in the dark theme. One request, none to another host. By hand, no automated test |
 | Diagnosis gate | Unchanged: 200 correct including 80 correct abstentions, exposure 7 of 23 |
 
-- `.github/workflows/pages.yml` is **Written**. It has never run, and GitHub Pages is not enabled.
 - kind and the benchmarks were not run locally for this version. The SDK has a new version number and no other change.
 
 ## v0.2.10, 27 December 2026
@@ -258,4 +259,4 @@ One replica on one core, 500 distinct workers polling (`sync-capacity.json`): p9
 
 ## Not run
 
-Attach inside Kubernetes. Restoring a backup. Production traffic. The `pages` workflow, so no public page shows this version. The demo by someone who only has the README. The `release-replay` job and the EC2 switch. HTTP latency on any version after v0.2. kind on v0.2.4 and v0.2.5, outside CI. A Kubernetes cluster with more than one node, or a managed one. No language model was called.
+Attach inside Kubernetes. Restoring a backup. Production traffic. Taking the live page down or rolling it back. The demo by someone who only has the README. The `release-replay` job and the EC2 switch. HTTP latency on any version after v0.2. kind on v0.2.4 and v0.2.5, outside CI. A Kubernetes cluster with more than one node, or a managed one. No language model was called.

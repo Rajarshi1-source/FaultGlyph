@@ -7,7 +7,7 @@ description: Package, deploy and release RuntimeLens with Docker, Compose, kind,
 
 **Public name: FaultGlyph,** since 27 December 2026. Use it in the README, the replay and release texts. The package, settings and skills keep `runtimelens`.
 
-**Be clear about status.** Docker, Compose, kind and CI have run since 25 December 2026; `docs/EVIDENCE.md` has the details. The `pages` workflow, the `release-replay` job and the EC2 switch are still *written, never run*. Source of truth: the files themselves, plan sections 17, 18 and 20.
+**Be clear about status.** Docker, Compose, kind and CI have run since 25 December 2026; `docs/EVIDENCE.md` has the details. The `pages` workflow ran once. The `release-replay` job and the EC2 switch are still *written, never run*. Source of truth: the files themselves, plan sections 17, 18 and 20.
 
 Read `references/release-and-versions.md` for the version matrix, upgrade rules, release steps, first-run troubleshooting and the restore procedure.
 
@@ -79,7 +79,7 @@ The checked-in database StatefulSet is for the lab. Use managed PostgreSQL for r
 
 ## The public link
 
-**Never expose the control plane, a probe endpoint or Grafana to the internet.** The public page is a static replay of synthetic data. The replay in the repository was recorded with v0.2.11 and is not published yet. The old public link still shows v0.1. Order of value for a résumé: green CI badge, two-minute recording of `make demo`, real Grafana screenshot, hosted replay.
+**Never expose the control plane, a probe endpoint or Grafana to the internet.** The public page is a static replay of synthetic data. It was recorded with v0.2.11 and is live at https://rajarshi1-source.github.io/FaultGlyph/. The older link in Rev 2 still shows v0.1: do not use it. Order of value for a résumé: green CI badge, two-minute recording of `make demo`, real Grafana screenshot, hosted replay.
 
 GitHub Pages is free and enough. The EC2 job shows digest-pinned delivery with rollback, but costs money and an SSH key to look after.
 

@@ -111,6 +111,7 @@ def test_the_page_and_the_readme_use_the_public_name():
     assert "<title>FaultGlyph" in PAGE and "<strong>FaultGlyph</strong>" in PAGE and "RuntimeLens" not in PAGE
     assert readme.startswith("# FaultGlyph\n") and "github.com/Rajarshi1-source/RuntimeLens" not in readme
     assert "&& cd FaultGlyph\n" in readme
+    assert "](https://rajarshi1-source.github.io/FaultGlyph/)" in readme, "the picture leads to the live page"
     looked_for = re.findall(r"grep -q (\w+)", (ROOT / "deploy/switch-replay.sh").read_text(encoding="utf-8"))
     assert looked_for and all(word in PAGE for word in looked_for), "the host would roll back a healthy page"
 

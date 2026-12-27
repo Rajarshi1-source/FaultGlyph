@@ -5,6 +5,8 @@ description: Package, deploy and release RuntimeLens with Docker, Compose, kind,
 
 # RuntimeLens platform and delivery
 
+**Public name: FaultGlyph,** since 27 December 2026. Use it in the README, the replay and release texts. The package, settings and skills keep `runtimelens`.
+
 **Be clear about status.** Docker, Compose, kind and CI have run since 25 December 2026; `docs/EVIDENCE.md` has the details. The `pages` workflow, the `release-replay` job and the EC2 switch are still *written, never run*. Source of truth: the files themselves, plan sections 17, 18 and 20.
 
 Read `references/release-and-versions.md` for the version matrix, upgrade rules, release steps, first-run troubleshooting and the restore procedure.

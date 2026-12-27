@@ -1,4 +1,6 @@
-# RuntimeLens project rules
+# FaultGlyph project rules
+
+The project has been called **FaultGlyph** since 27 December 2026. RuntimeLens is its earlier name. The Python package, the `RL_` settings, metrics, skills and file names keep it. Use FaultGlyph in anything the public reads.
 
 Request-scoped, reviewer-signed runtime snapshots for live CPython services. Tested lab, not a production release.
 

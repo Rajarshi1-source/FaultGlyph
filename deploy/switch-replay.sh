@@ -7,7 +7,7 @@ namespace="$(cat /etc/lens-dockerhub-user)"
 docker pull "$image"
 docker rm -f lens-candidate >/dev/null 2>&1 || true
 docker run -d --name lens-candidate -p 127.0.0.1:8082:80 "$image"
-curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8082/ | grep -q RuntimeLens
+curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8082/ | grep -q FaultGlyph
 docker rm -f lens-candidate
 docker rm -f lens-old >/dev/null 2>&1 || true
 if docker inspect lens-web >/dev/null 2>&1; then
@@ -15,7 +15,7 @@ if docker inspect lens-web >/dev/null 2>&1; then
  docker rename lens-web lens-old
 fi
 if docker run -d --restart unless-stopped --name lens-web -p 127.0.0.1:8081:80 "$image" &&
-   curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8081/ | grep -q RuntimeLens; then
+   curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8081/ | grep -q FaultGlyph; then
  exit 0
 fi
 docker rm -f lens-web || true

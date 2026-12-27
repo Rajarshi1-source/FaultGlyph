@@ -1,6 +1,6 @@
 # Threat model
 
-RuntimeLens reads memory in production, so the first question is how it could be abused.
+FaultGlyph reads memory in production, so the first question is how it could be abused.
 
 | Attacker | What stops them | What they can still do |
 | --- | --- | --- |

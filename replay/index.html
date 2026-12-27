@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="A recorded RuntimeLens investigation: three made-up customers fail with the same log line, for three different reasons.">
-<title>RuntimeLens replay</title>
+<meta name="description" content="A recorded FaultGlyph investigation: three made-up customers fail with the same log line, for three different reasons.">
+<title>FaultGlyph replay</title>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b1020,#eef1fb);--soft:light-dark(#4a5268,#a9b2cc);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#c9d2ee,#2c3657);--blue:light-dark(#1240e0,#8ea8ff);--strip:#1240e0;--bad:light-dark(#b3261e,#ff9a8f)}
 *{box-sizing:border-box;min-width:0}
@@ -40,11 +40,11 @@ dl{display:grid;grid-template-columns:minmax(0,8rem) minmax(0,1fr);gap:4px 14px;
 </style>
 </head>
 <body>
-<header><div><strong>RuntimeLens</strong><span>Recorded with v<b id="version"></b> on <b id="recorded"></b></span><a href="https://github.com/Rajarshi1-source/RuntimeLens">Source on GitHub</a></div></header>
+<header><div><strong>FaultGlyph</strong><span>Recorded with v<b id="version"></b> on <b id="recorded"></b></span><a href="https://github.com/Rajarshi1-source/FaultGlyph">Source on GitHub</a></div></header>
 <main>
 <section class="band">
 <h1>Three customers, one log line, three causes</h1>
-<p class="wide">Checkout fails for each of them, and the log says the same thing every time. Only the values each request had can tell them apart. RuntimeLens captured those values from the running service. Pick a customer.</p>
+<p class="wide">Checkout fails for each of them, and the log says the same thing every time. Only the values each request had can tell them apart. FaultGlyph captured those values from the running service. Pick a customer.</p>
 <div id="board"></div>
 <noscript><p>This replay needs JavaScript. It loads nothing from anywhere else.</p></noscript>
 </section>
@@ -64,7 +64,7 @@ dl{display:grid;grid-template-columns:minmax(0,8rem) minmax(0,1fr);gap:4px 14px;
 <h2>What this page is, and is not</h2>
 <p>A real run of the lab, recorded with made-up customers and orders. The page is one static file. It has no server behind it, calls no model and loads nothing from elsewhere. The answers for hidden values come from the same judge, and were stored with the recording.</p>
 <p>"Supported" means the only listed explanation that is left. It does not prove the cause. A failure that never happens again leaves nothing to capture.</p>
-<p>RuntimeLens is a tested lab, not a production release. <a href="https://github.com/Rajarshi1-source/RuntimeLens/blob/main/docs/EVIDENCE.md">What was tested, and what was not</a> · <a href="https://github.com/Rajarshi1-source/RuntimeLens/blob/main/SECURITY.md">Threat model</a> · <a href="https://github.com/Rajarshi1-source/RuntimeLens#run-it">Run it yourself</a></p>
+<p>FaultGlyph is a tested lab, not a production release. <a href="https://github.com/Rajarshi1-source/FaultGlyph/blob/main/docs/EVIDENCE.md">What was tested, and what was not</a> · <a href="https://github.com/Rajarshi1-source/FaultGlyph/blob/main/SECURITY.md">Threat model</a> · <a href="https://github.com/Rajarshi1-source/FaultGlyph#run-it">Run it yourself</a></p>
 </section>
 </main>
 <script type="application/json" id="recording">

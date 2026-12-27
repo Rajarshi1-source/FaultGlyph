@@ -24,7 +24,7 @@ Nothing to migrate. Only the operator CLI behaves differently.
 
 ## Publishing: the owner's steps
 
-None of these has been done. Each one is visible to everybody.
+Steps 1 to 3 were done on 27 December 2026, except the required reviewer in step 2. The rest is open. Each one is visible to everybody.
 
 1. Merge, and wait until `main` is green.
 2. Settings, Pages: choose "GitHub Actions" as the source. Settings, Environments, `github-pages`: add yourself as a required reviewer and allow `main` only.

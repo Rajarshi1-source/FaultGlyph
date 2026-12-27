@@ -1,14 +1,15 @@
 # FaultGlyph
 
 [![ci](https://github.com/Rajarshi1-source/FaultGlyph/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Rajarshi1-source/FaultGlyph/actions/workflows/ci.yml)
+[![pages](https://github.com/Rajarshi1-source/FaultGlyph/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/Rajarshi1-source/FaultGlyph/actions/workflows/pages.yml)
 
 **See the values one failing request actually had, in a live Python service, without redeploying or pausing it.**
 
 A checkout fails for one customer. The log says `Invalid order price` and nothing else. FaultGlyph lets a coding agent propose which values to capture, makes a human sign that exact scope, captures the customer's next failure, and says which explanation the evidence supports, or that it cannot tell.
 
-[![The recorded replay: three customers, one log line, three causes](docs/replay.png)](replay/index.html)
+[![The recorded replay: three customers, one log line, three causes](docs/replay.png)](https://rajarshi1-source.github.io/FaultGlyph/)
 
-*Three made-up customers in a real run of the lab, version 0.2.11, 27 December 2026.* To try it, clone the repository and open `replay/index.html` in a browser. It is one file and needs no server.
+**[Try the recorded replay](https://rajarshi1-source.github.io/FaultGlyph/)** in your browser. It shows three made-up customers in a real run of the lab, version 0.2.11, 27 December 2026. The page is one static file, `replay/index.html`, with no live service behind it.
 
 - **Bystanders run uninstrumented code.** The hook is on only while a matching request is in flight. [Measured cost](docs/EVIDENCE.md#overhead): 5 to 8% CPU while a probe is armed, on a very small request. The idle cost was below the 3 to 4% that the setup can detect.
 - **The control plane is not trusted.** Workers arm a probe only if a reviewer's Ed25519 signature covers exactly that scope.
